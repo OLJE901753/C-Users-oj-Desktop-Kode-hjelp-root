@@ -1,0 +1,39 @@
+{
+  "annotations": {"list": []},
+  "title": "HITEC KPIs",
+  "timezone": "browser",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "p95 Inference Latency",
+      "targets": [
+        {"expr": "histogram_quantile(0.95, sum(rate(http_server_request_duration_seconds_bucket{job=\"api-gateway\"}[5m])) by (le))"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "s"}}
+    },
+    {
+      "type": "stat",
+      "title": "Vision Accuracy (Good/OK/Fail)",
+      "targets": [
+        {"refId": "A", "datasource": {"type": "postgres", "uid": "Postgres"}, "rawSql": "SELECT 100.0*SUM((vl.label = truth.label)::int)/NULLIF(COUNT(*),0) AS accuracy FROM vision_label vl JOIN vision_label truth ON truth.media_id=vl.media_id AND truth.assigned_by <> 'ai' WHERE vl.assigned_by='ai'", "format": "table"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Time to Proficiency (90d)",
+      "targets": [
+        {"refId": "B", "datasource": {"type": "postgres", "uid": "Postgres"}, "rawSql": "SELECT AVG(score) FROM training_report WHERE created_at > now() - interval '90 days'", "format": "table"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Rework/Defect Rate (6m)",
+      "targets": [
+        {"refId": "C", "datasource": {"type": "postgres", "uid": "Postgres"}, "rawSql": "SELECT 100.0*SUM((we.type='rework')::int)/NULLIF(COUNT(*),0) FROM work_event we WHERE occurred_at > now() - interval '6 months'", "format": "table"}
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}
+

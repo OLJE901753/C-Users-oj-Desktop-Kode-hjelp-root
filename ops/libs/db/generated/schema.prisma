@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../libs/db/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model MediaItem {
+  media_id    String   @id
+  project_uid String
+  work_type   String
+  s3_path     String
+  s3_thumb    String?
+  captured_by String
+  captured_at DateTime
+}
+
+model SpecChunk {
+  chunk_id    String                @id
+  project_uid String
+  section     String?
+  text        String
+  embedding   Unsupported("vector")
+  doc_uri     String?
+  page_no     Int?
+}

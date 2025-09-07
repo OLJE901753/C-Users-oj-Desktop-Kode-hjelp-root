@@ -1,0 +1,50 @@
+image:
+  repository: registry.example.com/hitec/api-gateway
+  tag: latest
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+env:
+  NEXT_PUBLIC_KEYCLOAK_URL: "https://keycloak.example.com"
+  NEXT_PUBLIC_KEYCLOAK_REALM: "Hitec"
+  NEXT_PUBLIC_KEYCLOAK_CLIENT_ID: "ui"
+  NATS_URL: "nats://nats:4222"
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 4000
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: api.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+otel:
+  enabled: false
+  endpoint: "otel-collector:4317"
+
+canary:
+  enabled: false
+  weight: 10
+

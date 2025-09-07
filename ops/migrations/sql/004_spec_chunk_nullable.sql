@@ -1,0 +1,2 @@
+ALTER TABLE spec_chunk ALTER COLUMN embedding DROP NOT NULL;
+

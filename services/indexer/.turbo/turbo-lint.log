@@ -1,0 +1,4 @@
+
+> indexer@0.0.1 lint C:\Users\oj\Desktop\Kode hjelp\root\services\indexer
+> eslint "{src,apps,libs,test}/**/*.ts" --fix
+

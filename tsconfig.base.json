@@ -9,7 +9,10 @@
     "baseUrl": ".",
     "paths": {
       "@contracts/*": ["libs/contracts/src/*"],
-      "@common/*": ["libs/common/src/*"]
+      "@common": ["libs/common/src/index.ts"],
+      "@common/*": ["libs/common/src/*"],
+      "@db": ["libs/db/generated"],
+      "@db/*": ["libs/db/generated/*"]
     }
   }
 }

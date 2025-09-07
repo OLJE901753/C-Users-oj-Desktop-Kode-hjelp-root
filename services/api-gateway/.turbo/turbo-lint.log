@@ -1,0 +1,4 @@
+
+> api-gateway@0.0.1 lint C:\Users\oj\Desktop\Kode hjelp\root\services\api-gateway
+> eslint "{src,apps,libs,test}/**/*.ts" --fix
+
